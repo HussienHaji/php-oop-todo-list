@@ -1,3 +1,14 @@
+<?php
+require 'classes/auth.class.php';
+
+$auth = new Auth();
+
+if (!$auth->isLoggedIn()) {
+    header("Location: views/signup.html");
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,6 +22,7 @@
 <body>
 
     <div class="todo-container">
+        <button class="btn btn-logout">Logout</button>
         <h2>Todo List</h2>
         <div class="input-section">
             <input type="text" id="todoInput" placeholder="Enter a task">
