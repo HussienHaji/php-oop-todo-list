@@ -99,3 +99,15 @@ li.todo form button[value="edit"] {
 li.todo form button:hover {
   opacity: 0.85;
 }
+.logout {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.btn-logout {
+  background-color: #dc3545;
+}
+.btn-logout:hover {
+  background-color: #c03d4a;
+}

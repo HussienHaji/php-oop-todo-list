@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
         $response = $auth->login($username, $password);
 
+        var_dump($_SESSION);
         if ($response["status"]) {
             header("Location: index.php");
             exit;

@@ -1,7 +1,6 @@
 <?php
 
 include "classes/todo.class.php";
-session_start();
 include 'classes/auth.class.php';
 include 'classes/todoManager.class.php';
 
@@ -15,7 +14,6 @@ if (!$auth->isLoggedIn()) {
 
 $todos = [];
 
-// var_dump($_SESSION['users'][$_SESSION['logged-in-user']]['todos']);
 
 $todoManager = new TodoManager();
 
@@ -39,6 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] === 'POST') {
                 $todoManager->delete((string)$_POST['id']);
             }
             break;
+        case 'logout':
+            $auth->logout();
     }
 }
 
@@ -58,6 +58,9 @@ $todos = $todoManager->getTodos();
 </head>
 
 <body>
+    <form class="logout" method="post">
+        <button type="submit" name="action" value="logout" class="btn btn-logout">Logout</button>
+    </form>
     <!-- Add Todo -->
     <form method="post" class="top">
         <h1>Todo</h1>

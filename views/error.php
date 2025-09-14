@@ -2,7 +2,7 @@
 session_start();
 
 // Get message from query parameter
-$message = $_SESSION["error"]['message'];
+$message = $_SESSION["error"]['message'] ?? '';
 ?>
 
 <!DOCTYPE html>
@@ -53,9 +53,10 @@ $message = $_SESSION["error"]['message'];
 
 <body>
     <div class="error-box">
+        <? $_SESSION['error']; ?>
         <h1>⚠️ Error</h1>
         <p><?= $message ?></p>
-        <a href="<?php echo $_SESSION['error']['page'] ?>">Go Back</a>
+        <a href="<?php echo $_SESSION['error']['page'] ?? '' ?>">Go Back</a>
     </div>
 </body>
 
