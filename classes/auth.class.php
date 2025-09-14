@@ -1,6 +1,5 @@
 <?php
 
-session_start();
 
 class Auth
 {
@@ -27,7 +26,8 @@ class Auth
         $_SESSION['users'][$username] = [
             "username" => $username,
             "email" => $email,
-            'password' => password_hash($password, PASSWORD_DEFAULT)
+            'password' => password_hash($password, PASSWORD_DEFAULT),
+            "todos" => []
         ];
 
         return ["status" => true, "message" => "Your are successfully singed up"];
@@ -42,7 +42,7 @@ class Auth
         //Check the password
         if (!password_verify($password, $_SESSION["users"][$username]["password"])) return ['status' => false, 'message' => 'Invalid password.'];
 
-        $_SESSION['logged-in-user'] = $username;
+        $_SESSION['logged-in-user'] =  $username;
 
         return ['status' => true, 'message' => "Login is successful."];
     }
